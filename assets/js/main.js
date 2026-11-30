@@ -192,10 +192,10 @@
         fields: { _subject: subject, company_brand: v('pb'), contact_person: v('pc'),
                   email_or_phone: v('pe'), product_category: v('pp'),
                   target_regions: regs.join(', '), portfolio: v('po') },
-        mailto: 'mailto:davidlee@uniang.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body),
+        mailto: 'mailto:davidlee@uniang.com,paulang@uniang.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body),
         okText: 'Thank you. Your proposal has been sent to our partnership team and we will be in touch shortly.',
-        failText: 'Sorry, we couldn’t send your proposal. Please try again, or email davidlee@uniang.com.',
-        fallbackText: 'Thank you. Your email app should have opened with your proposal ready to send to our partnership team. If it didn’t, email us at davidlee@uniang.com.'
+        failText: 'Sorry, we couldn’t send your proposal. Please try again, or email davidlee@uniang.com or paulang@uniang.com.',
+        fallbackText: 'Thank you. Your email app should have opened with your proposal ready to send to our partnership team. If it didn’t, email us at davidlee@uniang.com or paulang@uniang.com.'
       });
     });
   }
