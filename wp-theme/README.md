@@ -42,7 +42,7 @@ The **Topic** dropdown in *JU Contact* routes the email (the text after the `|` 
 | Topic | Delivered to |
 |---|---|
 | Product enquiries | ashleylai@uniang.com, paulang@uniang.com |
-| Distribution partnership | davidlee@uniang.com |
+| Distribution partnership | davidlee@uniang.com, paulang@uniang.com |
 | Career opportunities | josephinechin@uniang.com, rosetinepun@uniang.com |
 | Other | ashleylai@uniang.com, paulang@uniang.com |
 
