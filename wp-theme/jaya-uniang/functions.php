@@ -4,8 +4,8 @@
  *
  * - enqueues the site CSS/JS
  * - sets the per-page <title> and meta description from each template
- * - on activation: creates every page (with the right slug/parent/template), sets the
- *   static front page and pretty permalinks
+ * - on activation: creates every page with its block content (see content/*.html), slug, parent and
+ *   SEO meta, sets the static front page and pretty permalinks
  * - creates the two Contact Form 7 forms ("JU Contact", "JU Partner") once the plugin is active
  */
 
@@ -20,6 +20,8 @@ function ju_setup() {
     add_theme_support('title-tag');
     add_theme_support('html5', array('style', 'script'));
     add_theme_support('post-thumbnails');
+    add_theme_support('editor-styles');
+    add_editor_style(array('assets/css/main.css', 'assets/css/inline-styles.css', 'assets/css/editor.css'));
 }
 add_action('after_setup_theme', 'ju_setup');
 
@@ -28,6 +30,7 @@ function ju_assets() {
         'https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap',
         array(), null);
     wp_enqueue_style('ju-main', get_theme_file_uri('assets/css/main.css'), array(), JU_VERSION);
+    wp_enqueue_style('ju-inline', get_theme_file_uri('assets/css/inline-styles.css'), array('ju-main'), JU_VERSION);
     wp_enqueue_script('ju-main', get_theme_file_uri('assets/js/main.js'), array(), JU_VERSION, true);
 }
 add_action('wp_enqueue_scripts', 'ju_assets');
@@ -47,6 +50,17 @@ add_action('wp_head', function () {
         echo '<link rel="icon" type="image/png" href="' . esc_url(get_theme_file_uri('assets/img/favicon.png')) . '">' . "\n";
     }
 }, 1);
+
+/* Per-page <title>, description and active nav item are stored as page meta (set on install). */
+add_action('template_redirect', function () {
+    if (!is_singular('page')) {
+        return;
+    }
+    $id = get_queried_object_id();
+    $GLOBALS['ju_title'] = get_post_meta($id, '_ju_seo_title', true);
+    $GLOBALS['ju_desc'] = get_post_meta($id, '_ju_seo_desc', true);
+    $GLOBALS['ju_nav'] = get_post_meta($id, '_ju_nav', true);
+});
 
 /* Highlights the current section in the main navigation. */
 function ju_on($key) {
@@ -72,6 +86,14 @@ function ju_form($title) {
     }
     echo '</div>';
 }
+
+/* [ju_form title="JU Contact"] - used by the form blocks in the page content. */
+add_shortcode('ju_form', function ($atts) {
+    $atts = shortcode_atts(array('title' => 'JU Contact'), $atts);
+    ob_start();
+    ju_form($atts['title']);
+    return ob_get_clean();
+});
 
 add_action('admin_notices', function () {
     if (!current_user_can('manage_options') || shortcode_exists('contact-form-7')) {
@@ -154,15 +176,38 @@ add_action('admin_init', function () {
 });
 
 /* ------------------------------------------------------- pages on activation */
+function ju_content_file($path) {
+    $key = ($path === '') ? 'home' : str_replace('/', '__', $path);
+    $file = get_theme_file_path('content/' . $key . '.html');
+    return file_exists($file) ? file_get_contents($file) : '';
+}
+
+/**
+ * Creates every page (and fills empty ones) from content/*.html. Pages that already have content are
+ * never overwritten, so edits made in the block editor are safe when the theme is updated.
+ */
 function ju_install_pages() {
     $pages = include get_theme_file_path('inc-pages.php');
     $ids = array();
     foreach ($pages as $p) {
-        list($path, $slug, $parent, $title, $template) = $p;
-        $lookup = ($path === '') ? 'home' : $path;
-        $existing = get_page_by_path($lookup);
+        list($path, $slug, $parent, $title, $template, $seo_title, $seo_desc, $nav) = $p;
+        $content = ju_content_file($path);
+        $meta = array('_ju_seo_title' => $seo_title, '_ju_seo_desc' => $seo_desc, '_ju_nav' => $nav);
+        $existing = get_page_by_path(($path === '') ? 'home' : $path);
         if ($existing) {
             $ids[$path] = $existing->ID;
+            if (trim($existing->post_content) === '' && $content !== '') {
+                wp_update_post(wp_slash(array('ID' => $existing->ID, 'post_content' => $content)));
+            }
+            foreach ($meta as $k => $v) {
+                if (get_post_meta($existing->ID, $k, true) === '') {
+                    update_post_meta($existing->ID, $k, wp_slash($v));
+                }
+            }
+            $tpl = get_post_meta($existing->ID, '_wp_page_template', true);
+            if ($template === '' && $tpl && strpos($tpl, 'templates/') === 0) {
+                delete_post_meta($existing->ID, '_wp_page_template'); // old per-page template, now blocks
+            }
             continue;
         }
         $args = array(
@@ -171,14 +216,17 @@ function ju_install_pages() {
             'post_title' => $title,
             'post_name' => $slug,
             'post_parent' => ($parent !== '' && isset($ids[$parent])) ? $ids[$parent] : 0,
-            'post_content' => '',
+            'post_content' => $content,
         );
-        if ($template !== '') {
-            $args['meta_input'] = array('_wp_page_template' => $template);
-        }
-        $id = wp_insert_post($args);
+        $id = wp_insert_post(wp_slash($args));
         if ($id && !is_wp_error($id)) {
             $ids[$path] = $id;
+            foreach ($meta as $k => $v) {
+                update_post_meta($id, $k, wp_slash($v));
+            }
+            if ($template !== '') {
+                update_post_meta($id, '_wp_page_template', $template);
+            }
         }
     }
     if (isset($ids[''])) {
@@ -190,5 +238,11 @@ function ju_install_pages() {
         $wp_rewrite->set_permalink_structure('/%postname%/');
     }
     $wp_rewrite->flush_rules();
+    update_option('ju_pages_version', JU_VERSION);
 }
 add_action('after_switch_theme', 'ju_install_pages');
+add_action('admin_init', function () {
+    if (current_user_can('manage_options') && get_option('ju_pages_version') !== JU_VERSION) {
+        ju_install_pages();
+    }
+});

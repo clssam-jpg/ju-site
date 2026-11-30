@@ -1,0 +1,3 @@
+/* Block editor tweaks: the site's scroll-reveal hides blocks until JS runs. Show everything while editing. */
+.editor-styles-wrapper .rv{opacity:1 !important;transform:none !important;transition:none !important}
+.editor-styles-wrapper .wp-block-group{max-width:none}

@@ -12,7 +12,7 @@ static site; the two forms are handled by **Contact Form 7** and email is sent t
    if you built it with the helper command below.
 2. WordPress admin -> **Appearance -> Themes -> Add New -> Upload Theme**, upload the zip, **Activate**.
 3. On activation the theme automatically:
-   - creates all 33 pages with the right slugs and parent pages (`/about/heritage/`, `/products/fn/`, ...)
+   - creates all 33 pages, filled with block content, with the right slugs and parent pages (`/about/heritage/`, `/products/fn/`, ...)
    - sets **Home** as the static front page
    - switches permalinks to `/%postname%/` if they were still "Plain"
 
@@ -54,9 +54,24 @@ Spam protection: Contact Form 7 -> **Integration** lets you add reCAPTCHA v3 or 
 
 ## 3. Things to know
 
-- **Editing content.** Page text lives in the theme's template files (`templates/*.php`), exactly like the
-  static HTML, so the WordPress page editor shows an empty page body. Text changes are edited in those files
-  (or ask for the pages to be converted to editable blocks later).
+- **Editing content (block editor).** Every page's content is stored as WordPress blocks, so you edit it under
+  **Pages** like any other page. Headings, paragraphs, lists and images are normal editable blocks, grouped in
+  Group blocks that carry the site's CSS classes (select a Group -> Advanced -> *Additional CSS class(es)*).
+  Decorative parts - hero artwork, icons, the Sabah map and branch locator, buttons, the FAQ questions, the
+  carousel - are **Custom HTML** blocks: click one to edit its HTML. Add new text blocks inside the existing
+  Groups so they pick up the right styling.
+- **Don't delete the class names** on Group blocks: the layout (grids, cards, spacing) depends on them.
+- **Per-page SEO title/description and the highlighted nav item** are stored as page meta
+  (`_ju_seo_title`, `_ju_seo_desc`, `_ju_nav`). An SEO plugin (Yoast / Rank Math) will override the title.
+- **Links and images inside the content are root-relative** (`/contact/`, `/wp-content/themes/jaya-uniang/...`),
+  so the site must live at the domain root (not in a sub-folder) and the theme folder must stay named `jaya-uniang`.
+- **Re-importing a page.** Content is only written into pages that are empty, so your edits are never
+  overwritten. To restore a page to the original, clear its content (or delete the page) and switch the theme
+  off and on again; the source for each page is `content/<page>.html`.
+- **Regenerating from the static site.** The `content/*.html` files are generated from the v2 static HTML.
+  If the static pages change, the generator needs re-running (ask me to do it).
+- **Block editor look.** The editor loads the site CSS so pages look roughly right while editing; the front
+  end is the source of truth.
 - **Contact Form 7 autop is turned off** for the whole site (`wpcf7_autop_or_not` in `functions.php`) because
   the extra `<p>`/`<br>` tags break the form layout.
 - The "Partner With Us" form has one combined *Business email / phone* field (as designed), so the reply-to
