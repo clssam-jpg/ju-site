@@ -830,3 +830,6 @@ a[href^="mailto:"]:not(.btn)::before{content:"";flex:0 0 1.05em;width:1.05em;hei
 .wpcf7 button.btn{border:0;cursor:pointer;font-family:inherit}
 .ju-form-missing{background:var(--wash);border-radius:12px;padding:20px 22px;font-size:15px}
 .ju-form-missing p{margin:0 0 8px}
+
+/* Top-menu "Partner with us" button: always white text (the generic nav link colour/hover must not turn it red-on-red) */
+.nav>a.btn,.nav>a.btn:hover,.nav>a.btn:focus,.nav>a.btn.on{color:#fff}
