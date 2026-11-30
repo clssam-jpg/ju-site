@@ -82,9 +82,28 @@
         else { f.style.borderColor = ''; }
       });
       if (!ok) return;
+      var em = document.getElementById('em');
+      if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) { em.style.borderColor = '#E02B1D'; return; }
+      var v = function (id) { return document.getElementById(id).value.trim(); };
+      /* route by topic to the right inbox */
+      var routes = {
+        'Product enquiries': ['ashleylai@uniang.com', 'paulang@uniang.com'],
+        'Distribution partnership': ['davidlee@uniang.com', ''],
+        'Career opportunities': ['josephinechin@uniang.com', 'rosetinepun@uniang.com'],
+        'Other': ['ashleylai@uniang.com', 'paulang@uniang.com']
+      };
+      var r = routes[v('tp')] || routes['Other'];
+      var body = 'Name: ' + v('nm') + '\nCompany: ' + v('co') + '\nEmail: ' + v('em') +
+        '\nPhone: ' + v('ph') + '\nTopic: ' + v('tp') + '\n\nMessage:\n' + v('ms');
+      var url = 'mailto:' + r[0] + '?subject=' + encodeURIComponent(v('tp') + ' - ' + v('nm')) +
+        (r[1] ? '&cc=' + encodeURIComponent(r[1]) : '') + '&body=' + encodeURIComponent(body);
       var msg = document.getElementById('formSent');
-      if (msg) { msg.classList.add('show'); msg.setAttribute('role', 'status'); }
-      form.reset();
+      if (msg) {
+        msg.textContent = 'Thank you. Your email app should have opened with your message ready to send to ' +
+          r[0] + '. If it didn\u2019t, please email us directly at that address.';
+        msg.classList.add('show'); msg.setAttribute('role', 'status');
+      }
+      window.location.href = url;
     });
   }
 
