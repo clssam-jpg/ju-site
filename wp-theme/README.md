@@ -47,7 +47,7 @@ The **Topic** dropdown in *JU Contact* routes the email (the text after the `|` 
 | Other | ashleylai@uniang.com, paulang@uniang.com |
 
 To change a recipient: **Contact -> Contact Forms -> JU Contact**, edit the address after the `|` in the
-Topic line. *JU Partner* always goes to davidlee@uniang.com (Mail tab -> To).
+Topic line. *JU Partner* always goes to davidlee@uniang.com and paulang@uniang.com (Mail tab -> To).
 
 Spam protection: Contact Form 7 -> **Integration** lets you add reCAPTCHA v3 or Cloudflare Turnstile
 (plugin) - recommended before go-live.
@@ -84,7 +84,7 @@ Spam protection: Contact Form 7 -> **Integration** lets you add reCAPTCHA v3 or 
 - [ ] Open every nav link and a product page and an events page (no 404s)
 - [ ] Images load on Home, Network, product pages
 - [ ] Send each **Topic** from the Contact page; confirm it lands in the right inbox (and not in spam)
-- [ ] Submit the Partner With Us form; confirm davidlee@uniang.com receives it
+- [ ] Submit the Partner With Us form; confirm both davidlee@uniang.com and paulang@uniang.com receive it
 - [ ] Mobile layout: menu button opens, forms usable
 - [ ] Site Title and Admin Email set in **Settings -> General** (used as the From name)
 

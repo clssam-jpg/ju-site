@@ -162,7 +162,7 @@ function ju_install_forms() {
     );
     ju_create_cf7(
         'JU Partner', 'partner.txt',
-        'davidlee@uniang.com',
+        'davidlee@uniang.com, paulang@uniang.com',
         'Partnership inquiry - [company-brand]',
         "Company / Brand: [company-brand]\nContact person & title: [contact-person]\nBusiness email / phone: [reach]\nProduct category: [category]\nTarget regions: [regions]\n\nPortfolio overview & distribution objectives:\n[portfolio]\n\n-- \nSent from the Partner With Us form on [_site_url]",
         ''
