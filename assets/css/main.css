@@ -815,3 +815,67 @@ a[href^="mailto:"]:not(.btn)::before{content:"";flex:0 0 1.05em;width:1.05em;hei
 
 /* Top-menu "Partner with us" button: always white text (the generic nav link colour/hover must not turn it red-on-red) */
 .nav>a.btn,.nav>a.btn:hover,.nav>a.btn:focus,.nav>a.btn.on{color:#fff}
+
+/* ===== Network page: interactive regional distribution network (v2) ===== */
+.hub-sec{padding-top:72px}
+.hub-intro{text-align:center;max-width:760px;margin:0 auto 34px}
+.hub-eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.hub-eyebrow::before,.hub-eyebrow::after{content:"";width:34px;height:2px;background:var(--red);opacity:.55}
+.hub-intro h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+.hub-sub{color:var(--ink-2);font-size:17px;line-height:1.65;margin:0}
+.hub-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-bottom:34px;overflow:hidden}
+.hub-stat{padding:22px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.hub-stat:last-child{border-right:0}
+.hub-stat b{font-size:30px;line-height:1.1;letter-spacing:-.02em;color:var(--red)}
+.hub-stat span{font-weight:700;font-size:14.5px;color:var(--ink)}
+.hub-stat small{font-size:13px;color:var(--ink-3);line-height:1.45}
+.hubnet{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);grid-template-areas:"list panel" "map panel";gap:20px 32px;align-items:start}
+.hub-list{grid-area:list;display:grid;gap:12px}
+.hub-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
+.hub-btn:hover{border-color:var(--red);transform:translateY(-1px)}
+.hub-ic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:var(--tint);color:var(--red);display:grid;place-content:center}
+.hub-ic svg{width:24px;height:24px}
+.hub-t{flex:1;display:flex;flex-direction:column;min-width:0}
+.hub-t b{font-size:17px;letter-spacing:-.01em}
+.hub-t span{font-size:13px;color:var(--ink-3);font-weight:500}
+.hub-btn .chev{flex:0 0 18px;width:18px;height:18px;fill:none;stroke:var(--ink-3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.hub-btn:hover .chev{transform:translateX(3px)}
+.hub-btn[aria-selected="true"]{background:linear-gradient(135deg,var(--red-deep),var(--red));border-color:transparent;color:#fff;box-shadow:0 18px 30px -18px rgba(224,43,29,.75)}
+.hub-btn[aria-selected="true"] .hub-ic{background:rgba(255,255,255,.18);color:#fff}
+.hub-btn[aria-selected="true"] .hub-t span{color:rgba(255,255,255,.82)}
+.hub-btn[aria-selected="true"] .chev{stroke:#fff}
+.hub-panel{grid-area:panel;background:var(--wash);border:1px solid var(--line);border-radius:22px;padding:34px 34px 32px;min-height:100%}
+.hub-detail{display:none}
+.hub-detail.on{display:block;animation:fadein .35s ease}
+.hub-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.hub-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hub-tags i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 12px;background:#fff;color:var(--ink-2);border:1px solid var(--line)}
+.hub-tags i.b{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hub-detail h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;margin:0}
+.hub-status{text-align:right;display:flex;flex-direction:column;gap:3px}
+.hub-status small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.hub-status b{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end;font-size:15px;color:#128C4A}
+.hub-status .dot{width:9px;height:9px;border-radius:50%;background:#1FB855;box-shadow:0 0 0 4px rgba(31,184,85,.2)}
+.hub-desc{font-size:17px;line-height:1.7;color:var(--ink);margin:0 0 24px}
+.hub-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.hub-feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px}
+.hub-feat .fic{display:inline-grid;place-content:center;width:38px;height:38px;border-radius:10px;background:var(--tint);color:var(--red);margin-bottom:12px}
+.hub-feat .fic svg{width:20px;height:20px}
+.hub-feat h5{font-size:15px;margin:0 0 6px;color:var(--ink)}
+.hub-feat p{margin:0;font-size:13.8px;line-height:1.6;color:var(--ink-2)}
+.hub-meta{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-bottom:24px;padding-top:22px;border-top:1px solid var(--line)}
+.hub-meta h6{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px}
+.hub-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hub-chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.hub-addr{margin:0;font-size:15px;line-height:1.65;color:var(--ink-2)}
+.hub-mapcard{grid-area:map;margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 14px 10px}
+.hub-mapcard .smap{max-height:300px}
+.hub-mapcard figcaption{font-size:12px;color:var(--ink-3);text-align:center;letter-spacing:.04em}
+@media(max-width:1080px){.hub-feats{grid-template-columns:1fr}.hub-meta{grid-template-columns:1fr}}
+@media(max-width:900px){.hubnet{grid-template-columns:1fr;grid-template-areas:"list" "panel" "map"}
+  .hub-list{grid-template-columns:1fr 1fr}.hub-stats{grid-template-columns:1fr 1fr}
+  .hub-stat:nth-child(2){border-right:0}.hub-stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .hub-feats{grid-template-columns:repeat(3,1fr)}.hub-meta{grid-template-columns:1.2fr 1fr}}
+@media(max-width:700px){.hub-feats,.hub-meta{grid-template-columns:1fr}.hub-panel{padding:24px 20px}.hub-status{text-align:left}.hub-status b{justify-content:flex-start}}
+@media(max-width:520px){.hub-list{grid-template-columns:1fr}}
