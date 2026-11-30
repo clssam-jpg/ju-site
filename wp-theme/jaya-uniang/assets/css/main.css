@@ -1081,3 +1081,4 @@ body:has(.val-sec) footer{margin-top:0}
 .ev-card:hover .ev-more svg{transform:translateX(4px)}
 @media(max-width:980px){.ev-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.ev-grid{grid-template-columns:1fr}.ev-sec{padding:52px 0 28px}}
+body:has(#partner-form) footer{margin-top:0}
