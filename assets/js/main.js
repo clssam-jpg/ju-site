@@ -71,21 +71,76 @@
     });
   });
 
+  /* ------------------------------------------------ forms (Formspree) */
+  /* Paste your Formspree form URLs below, e.g. 'https://formspree.io/f/abcdwxyz'.
+     Contact form: 'default' is used unless a topic has its own URL, so each topic can
+     notify a different inbox (one Formspree form per inbox).
+     While a URL is '' the form falls back to opening the visitor's email app. */
+  var FORMSPREE = {
+    contact: {
+      'default': '',
+      'Product enquiries': '',
+      'Distribution partnership': '',
+      'Career opportunities': '',
+      'Other': ''
+    },
+    partner: ''
+  };
+
+  function flag(el, bad) { el.style.borderColor = bad ? '#E02B1D' : ''; }
+
+  function addHoneypot(form) {
+    var h = document.createElement('input');
+    h.type = 'text'; h.name = '_gotcha'; h.tabIndex = -1; h.autocomplete = 'off';
+    h.setAttribute('aria-hidden', 'true');
+    h.style.cssText = 'position:absolute;left:-9999px;opacity:0;height:0;width:0';
+    form.appendChild(h);
+    return h;
+  }
+
+  /* Send via Formspree when an endpoint is set; otherwise open the email app. */
+  function deliver(o) {
+    var btn = o.form.querySelector('button[type="submit"]');
+    var show = function (t) {
+      if (!o.msg) return;
+      o.msg.textContent = t; o.msg.classList.add('show'); o.msg.setAttribute('role', 'status');
+    };
+    if (!o.endpoint) {
+      show(o.fallbackText);
+      window.location.href = o.mailto;
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.style.opacity = '.7'; }
+    fetch(o.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(o.fields)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('bad status ' + res.status);
+      show(o.okText);
+      o.form.reset();
+    }).catch(function () {
+      show(o.failText);
+    }).then(function () {
+      if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+    });
+  }
+
   /* -------------------------------------------------------- contact form */
   var form = document.getElementById('contactForm');
   if (form) {
+    var cHoney = addHoneypot(form);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (cHoney.value) return;
       var ok = true;
       [].forEach.call(form.querySelectorAll('[required]'), function (f) {
-        if (!f.value.trim()) { ok = false; f.style.borderColor = '#E02B1D'; }
-        else { f.style.borderColor = ''; }
+        if (!f.value.trim()) { ok = false; flag(f, true); } else { flag(f, false); }
       });
-      if (!ok) return;
       var em = document.getElementById('em');
-      if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) { em.style.borderColor = '#E02B1D'; return; }
+      if (em && em.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) { ok = false; flag(em, true); }
+      if (!ok) return;
       var v = function (id) { return document.getElementById(id).value.trim(); };
-      /* route by topic to the right inbox */
       var routes = {
         'Product enquiries': ['ashleylai@uniang.com', 'paulang@uniang.com'],
         'Distribution partnership': ['davidlee@uniang.com', ''],
@@ -93,17 +148,22 @@
         'Other': ['ashleylai@uniang.com', 'paulang@uniang.com']
       };
       var r = routes[v('tp')] || routes['Other'];
+      var subject = v('tp') + ' - ' + v('nm');
       var body = 'Name: ' + v('nm') + '\nCompany: ' + v('co') + '\nEmail: ' + v('em') +
         '\nPhone: ' + v('ph') + '\nTopic: ' + v('tp') + '\n\nMessage:\n' + v('ms');
-      var url = 'mailto:' + r[0] + '?subject=' + encodeURIComponent(v('tp') + ' - ' + v('nm')) +
-        (r[1] ? '&cc=' + encodeURIComponent(r[1]) : '') + '&body=' + encodeURIComponent(body);
-      var msg = document.getElementById('formSent');
-      if (msg) {
-        msg.textContent = 'Thank you. Your email app should have opened with your message ready to send to ' +
-          r[0] + '. If it didn\u2019t, please email us directly at that address.';
-        msg.classList.add('show'); msg.setAttribute('role', 'status');
-      }
-      window.location.href = url;
+      deliver({
+        form: form,
+        msg: document.getElementById('formSent'),
+        endpoint: FORMSPREE.contact[v('tp')] || FORMSPREE.contact['default'],
+        fields: { _subject: subject, name: v('nm'), company: v('co'), email: v('em'),
+                  phone: v('ph'), topic: v('tp'), message: v('ms') },
+        mailto: 'mailto:' + r[0] + '?subject=' + encodeURIComponent(subject) +
+                (r[1] ? '&cc=' + encodeURIComponent(r[1]) : '') + '&body=' + encodeURIComponent(body),
+        okText: 'Thank you. Your message has been sent and our team will be in touch shortly.',
+        failText: 'Sorry, we couldn’t send your message. Please try again, or email us at ' + r[0] + '.',
+        fallbackText: 'Thank you. Your email app should have opened with your message ready to send to ' +
+                      r[0] + '. If it didn’t, please email us directly at that address.'
+      });
     });
   }
 

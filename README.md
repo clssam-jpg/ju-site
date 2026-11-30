@@ -102,3 +102,16 @@ It does not post anywhere. To make it live, point the `<form>` at your handler
 block in `main.js`.
 
 © 2026 Jaya Uni'ang Sdn. Bhd.
+
+## Form delivery (Formspree)
+
+The contact form (and, in v2, the Partner With Us form) post to Formspree when a URL is set.
+
+1. Create a free account at https://formspree.io and add a form per inbox you want to notify
+   (set each form's notification email in Formspree).
+2. Open `assets/js/main.js` and paste each form URL (`https://formspree.io/f/xxxxxxxx`) into the
+   `FORMSPREE` object near the top of the forms section:
+   - `contact.default` is used for every topic unless a topic has its own URL.
+   - `contact['Career opportunities']` etc. override per topic (route to different inboxes).
+   - `partner` is the Partner With Us form (v2).
+3. While a URL is empty the form falls back to opening the visitor's email app.
