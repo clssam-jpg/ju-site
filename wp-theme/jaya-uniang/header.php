@@ -39,7 +39,7 @@
       <a href="<?php echo esc_url(home_url('/distribution/')); ?>" class="<?php echo ju_on('network'); ?>">Network</a>
       <a href="<?php echo esc_url(home_url('/customers/')); ?>" class="<?php echo ju_on('customers'); ?>">Customers</a>
       <div class="dd <?php echo ju_on('company'); ?>"><a href="<?php echo esc_url(home_url('/services/')); ?>">Company <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="dd-menu"><a href="<?php echo esc_url(home_url('/services/')); ?>">Our Services</a><a href="<?php echo esc_url(home_url('/partner-with-us/')); ?>">Partner With Us</a><a href="<?php echo esc_url(home_url('/sustainability/')); ?>">Sustainability</a><a href="<?php echo esc_url(home_url('/careers/')); ?>">Careers</a><a href="<?php echo esc_url(home_url('/news/')); ?>">News &amp; Events</a><a href="<?php echo esc_url(home_url('/faq/')); ?>">FAQ</a></div></div>
-      <a href="<?php echo esc_url(home_url('/contact/')); ?>" class="btn">Partner with us</a>
+      <a href="<?php echo esc_url(home_url('/partner-with-us/')); ?>" class="btn">Partner with us</a>
     </nav>
     <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
