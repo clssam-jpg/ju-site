@@ -23,7 +23,6 @@ distribution.html               Network — Sabah map, 4 branch cards, warehouse
 customers.html                  8 trade channels + why customers stay
 services.html            [NEW]  6 services with commitments band
 partner-with-us.html     [NEW]  Brand-owner page — 4-step onboarding, why principals choose us
-sustainability.html      [NEW]  Group certifications, what we do, what we don't yet
 careers.html                    Hiring areas, what it's like, what we look for
 news.html                       News & Events — event cards + company news list
 events/
