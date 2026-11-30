@@ -200,6 +200,42 @@
     });
   }
 
+  /* ------------------------------------- network page: hub explorer */
+  var hubnet = document.getElementById('hubnet');
+  if (hubnet) {
+    var hBtns = [].slice.call(hubnet.querySelectorAll('.hub-btn'));
+    var hPanels = [].slice.call(hubnet.querySelectorAll('.hub-detail'));
+    var hNodes = [].slice.call(hubnet.querySelectorAll('.loc-node'));
+    var hubSelect = function (key, focus) {
+      hBtns.forEach(function (b) {
+        var on = b.dataset.loc === key;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      });
+      hPanels.forEach(function (p) { p.classList.toggle('on', p.id === 'hub-' + key); });
+      hNodes.forEach(function (n) { n.classList.toggle('active', n.dataset.loc === key); });
+    };
+    hBtns.forEach(function (b, i) {
+      b.addEventListener('click', function () { hubSelect(b.dataset.loc); });
+      b.addEventListener('keydown', function (e) {
+        var step = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        hubSelect(hBtns[(i + step + hBtns.length) % hBtns.length].dataset.loc, true);
+      });
+    });
+    hNodes.forEach(function (n) {
+      n.addEventListener('click', function () { hubSelect(n.dataset.loc); });
+      n.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hubSelect(n.dataset.loc); }
+      });
+    });
+    var fromHash = (location.hash || '').replace('#', '');
+    var known = hBtns.map(function (b) { return b.dataset.loc; });
+    hubSelect(known.indexOf(fromHash) > -1 ? fromHash : known[0]);
+  }
+
   /* -------------------------------------------------- branch locator */
   var locator = document.getElementById('locator');
   if (locator) {
