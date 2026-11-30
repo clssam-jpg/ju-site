@@ -985,3 +985,16 @@ body:has(.car-sec) footer{margin-top:0}
 
 /* Main menu now has 7 items: tighten spacing on mid-width screens so the logo tagline does not wrap */
 @media(min-width:941px) and (max-width:1220px){.nav{gap:18px}.nav>a,.dd>a{font-size:14.5px}.logo i{white-space:nowrap}}
+/* ===== Home hero: smaller artwork, anchored bottom-right, clear of the copy ===== */
+@keyframes heroArtIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(min-width:701px){
+  .hero{min-height:clamp(460px,60vh,580px)}
+  .hero .slide-in{padding:28px 0 84px}
+  .hero .dots{bottom:34px}
+  .hero .hero-art{width:min(60%,1040px);max-height:250px;right:calc((100% - min(1240px,92vw))/2);bottom:20px}
+  .hero .slide.on .hero-art{animation:heroArtIn .9s cubic-bezier(.2,.7,.2,1) both}
+}
+@media(min-width:701px) and (max-width:1100px){
+  .hero .hero-art{width:min(56%,620px);max-height:190px;right:4%}
+}
+@media(prefers-reduced-motion:reduce){.hero .slide.on .hero-art{animation:none}}
