@@ -982,3 +982,6 @@ body:has(.car-sec) footer{margin-top:0}
 .hi-btn2:hover{background:var(--wash);color:var(--ink);border-color:var(--red)}
 @media(max-width:940px){.home-intro-sec{padding:60px 0}.home-intro .fig img{aspect-ratio:4/3}}
 @media(max-width:560px){.hi-stats{grid-template-columns:1fr}}
+
+/* Main menu now has 7 items: tighten spacing on mid-width screens so the logo tagline does not wrap */
+@media(min-width:941px) and (max-width:1220px){.nav{gap:18px}.nav>a,.dd>a{font-size:14.5px}.logo i{white-space:nowrap}}
