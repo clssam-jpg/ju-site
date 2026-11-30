@@ -1,0 +1,11 @@
+<div class="frow">
+  <div class="field"><label for="nm">Full name <em>*</em></label>[text* your-name id:nm autocomplete:name]</div>
+  <div class="field"><label for="co">Company</label>[text your-company id:co autocomplete:organization]</div>
+</div>
+<div class="frow">
+  <div class="field"><label for="em">Email <em>*</em></label>[email* your-email id:em autocomplete:email]</div>
+  <div class="field"><label for="ph">Phone</label>[tel your-phone id:ph autocomplete:tel]</div>
+</div>
+<div class="field"><label for="tp">Topic <em>*</em></label>[select* topic id:tp first_as_label "— Please select —" "Product enquiries|ashleylai@uniang.com, paulang@uniang.com" "Distribution partnership|davidlee@uniang.com" "Career opportunities|josephinechin@uniang.com, rosetinepun@uniang.com" "Other|ashleylai@uniang.com, paulang@uniang.com"]</div>
+<div class="field"><label for="ms">Message <em>*</em></label>[textarea* your-message id:ms]</div>
+<button class="btn" type="submit">Send message</button>

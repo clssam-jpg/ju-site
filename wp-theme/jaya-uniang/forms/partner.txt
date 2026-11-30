@@ -1,0 +1,14 @@
+<div class="frow">
+  <div class="field"><label for="pb">Company / Brand name *</label>[text* company-brand id:pb placeholder "e.g., Pacific Packaging Industries"]</div>
+  <div class="field"><label for="pc">Contact person &amp; title *</label>[text* contact-person id:pc placeholder "e.g., Sarah Lim, Commercial Director"]</div>
+</div>
+<div class="frow">
+  <div class="field"><label for="pe">Business email / phone *</label>[text* reach id:pe placeholder "sarah@company.com / +60 12-345 678"]</div>
+  <div class="field"><label for="pp">Product category *</label>[select* category id:pp "Industrial & Commercial Packaging" "Food & Beverage" "Household & Personal Care" "Other"]</div>
+</div>
+<fieldset class="regions">
+  <legend>Target Sabah regions *</legend>
+  [checkbox* regions use_label_element default:1_2_3_4 "Kota Kinabalu" "Tawau" "Sandakan" "Lahad Datu"]
+</fieldset>
+<div class="field"><label for="po">Portfolio overview &amp; distribution objectives</label>[textarea portfolio id:po placeholder "Briefly share your SKU count, monthly volume expectations, or current East Malaysia distribution setup..."]</div>
+<button class="p-submit" type="submit">Submit Partnership Proposal <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7Z"/></svg></button>
