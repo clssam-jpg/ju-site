@@ -1047,3 +1047,20 @@ body:has(.vm-sec) footer{margin-top:0}
 @media(max-width:1060px){.vm-prac{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.vm-grid{grid-template-columns:1fr;margin-bottom:56px}.vm-sec{padding:52px 0 64px}.vm-card{padding:34px 28px}}
 @media(max-width:560px){.vm-prac{grid-template-columns:1fr}}
+/* ===== Our Values page (v2) ===== */
+.val-sec{padding:64px 0 80px;background:linear-gradient(180deg,var(--paper) 0%,var(--wash) 100%)}
+.val-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.val-card{grid-column:span 2;position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 26px 24px;box-shadow:var(--shadow-sm);transition:border-color .2s,transform .2s,box-shadow .2s}
+.val-card:nth-child(n+4){grid-column:span 3}
+.val-card:hover{border-color:var(--red);transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.val-ic{display:grid;place-content:center;width:52px;height:52px;border-radius:15px;background:var(--tint);color:var(--red);margin-bottom:18px}
+.val-ic svg{width:26px;height:26px;stroke:var(--red);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.val-card .val-n{position:absolute;right:24px;top:18px;margin:0;font-size:44px;line-height:1;font-weight:700;letter-spacing:-.03em;color:rgba(224,43,29,.12)}
+.val-card h3{font-size:22px;letter-spacing:-.02em;margin:0 0 10px}
+.val-p{margin:0 0 18px;font-size:15.5px;line-height:1.65;color:var(--ink-2)}
+.val-prac{margin:auto 0 0;padding:13px 15px;border-radius:12px;background:var(--wash);font-size:13.8px;line-height:1.55;color:var(--ink-2)}
+.val-prac strong{display:block;margin-bottom:3px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.val-sec .vm-note{margin-top:48px}
+body:has(.val-sec) footer{margin-top:0}
+@media(max-width:1000px){.val-grid{grid-template-columns:1fr 1fr}.val-card,.val-card:nth-child(n+4){grid-column:span 1}.val-card:nth-child(5){grid-column:1/-1}}
+@media(max-width:620px){.val-grid{grid-template-columns:1fr}.val-card:nth-child(5){grid-column:auto}.val-sec{padding:52px 0 64px}}
