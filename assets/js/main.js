@@ -88,6 +88,29 @@
     });
   }
 
+  /* ------------------------------------------- partner inquiry form */
+  var pf = document.getElementById('partnerForm');
+  if (pf) {
+    pf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+      [].forEach.call(pf.querySelectorAll('[required]'), function (f) {
+        if (!f.value.trim()) { ok = false; f.style.borderColor = '#E02B1D'; }
+        else { f.style.borderColor = ''; }
+      });
+      var regs = [].map.call(pf.querySelectorAll('input[name="region"]:checked'), function (c) { return c.value; });
+      if (!ok || !regs.length) return;
+      var v = function (id) { return document.getElementById(id).value.trim(); };
+      var body = 'Company / Brand: ' + v('pb') + '\nContact person & title: ' + v('pc') +
+        '\nEmail / phone: ' + v('pe') + '\nProduct category: ' + v('pp') +
+        '\nTarget regions: ' + regs.join(', ') + '\n\nPortfolio & objectives:\n' + v('po');
+      var msg = document.getElementById('partnerSent');
+      if (msg) msg.classList.add('show');
+      window.location.href = 'mailto:davidlee@uniang.com?subject=' +
+        encodeURIComponent('Partnership inquiry - ' + v('pb')) + '&body=' + encodeURIComponent(body);
+    });
+  }
+
   /* -------------------------------------------------- branch locator */
   var locator = document.getElementById('locator');
   if (locator) {

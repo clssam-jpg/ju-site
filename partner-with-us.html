@@ -63,7 +63,7 @@
     <span class="pill">For brand owners</span>
     <h1>Put your brand on every shelf in Sabah</h1>
     <p>East Malaysia is not a smaller version of the Peninsula. It has its own geography, its own trade structure and its own consumer habits — and it rewards a distributor who has spent four decades learning them.</p>
-    
+    <div class="btns" style="margin-top:26px"><a class="btn btn-white" href="#partner-form">Become a partner</a></div>
   </div>
 </section>
 
@@ -117,12 +117,57 @@
 </section>
 
 
-<section class="pad-t0"><div class="wrap">
-  <div class="ctaw rv">
-    <div><h2>Start a partnership conversation</h2><p>Send us your category, pack format and target channel. We'll come back with a coverage plan, indicative terms and a launch schedule within five working days.</p></div>
-    <div class="btns"><a class="btn" href="contact.html">Email our partnership team</a><a class="btn btn-ghost" href="services.html">See our services</a></div>
+<section class="pad-t0" id="partner-form">
+  <div class="wrap">
+    <div class="pcard rv">
+      <aside class="pcard-side">
+        <span class="p-eyebrow">Brand owner onboarding</span>
+        <h2>Partner With Sabah's Trusted Distribution Leader</h2>
+        <p class="p-lead">We actively collaborate with brand owners and manufacturers seeking profitable, high-integrity distribution across East Malaysia. Share your portfolio details to initiate a commercial review.</p>
+        <ul class="p-feats">
+          <li><span class="p-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12l3 3 4-4"/><path d="M12 12l3 3 5-5"/></svg></span><span><b>Immediate Statewide Access</b><small>Single-partner onboarding for KK, Tawau, Sandakan &amp; Lahad Datu.</small></span></li>
+          <li><span class="p-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6l8-3Z"/></svg></span><span><b>Corporate Governance</b><small>Financial stability and compliance backed by Thong Guan Industries Bhd.</small></span></li>
+        </ul>
+        <div class="p-foot">
+          <b>Jaya Uni'ang Sdn Bhd (Kota Kinabalu HQ)</b>
+          <span class="p-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Warehouse Mile 5, Jalan Penampang, Kota Kinabalu, Sabah</span>
+          <a class="p-line" href="mailto:davidlee@uniang.com">davidlee@uniang.com</a>
+        </div>
+      </aside>
+
+      <div class="pcard-form">
+        <h2>Brand Owner Partnership Inquiry</h2>
+        <p class="p-sub">Complete the details below and our Commercial &amp; Distribution Management team will reach out.</p>
+        <form id="partnerForm" novalidate>
+          <div class="frow">
+            <div class="field"><label for="pb">Company / Brand name *</label><input id="pb" name="brand" type="text" placeholder="e.g., Pacific Packaging Industries" required></div>
+            <div class="field"><label for="pc">Contact person &amp; title *</label><input id="pc" name="contact" type="text" placeholder="e.g., Sarah Lim, Commercial Director" required></div>
+          </div>
+          <div class="frow">
+            <div class="field"><label for="pe">Business email / phone *</label><input id="pe" name="reach" type="text" placeholder="sarah@company.com / +60 12-345 678" required></div>
+            <div class="field"><label for="pp">Product category *</label>
+              <select id="pp" name="category" required>
+                <option>Industrial &amp; Commercial Packaging</option>
+                <option>Food &amp; Beverage</option>
+                <option>Household &amp; Personal Care</option>
+                <option>Other</option>
+              </select></div>
+          </div>
+          <fieldset class="regions">
+            <legend>Target Sabah regions *</legend>
+            <label><input type="checkbox" name="region" value="Kota Kinabalu" checked> Kota Kinabalu</label>
+            <label><input type="checkbox" name="region" value="Tawau" checked> Tawau</label>
+            <label><input type="checkbox" name="region" value="Sandakan" checked> Sandakan</label>
+            <label><input type="checkbox" name="region" value="Lahad Datu" checked> Lahad Datu</label>
+          </fieldset>
+          <div class="field"><label for="po">Portfolio overview &amp; distribution objectives</label><textarea id="po" name="portfolio" placeholder="Briefly share your SKU count, monthly volume expectations, or current East Malaysia distribution setup..."></textarea></div>
+          <button class="p-submit" type="submit">Submit Partnership Proposal <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7Z"/></svg></button>
+          <div class="p-sent" id="partnerSent" role="status">Thank you. Your email app should have opened with your proposal ready to send to our partnership team. If it didn't, email us at davidlee@uniang.com.</div>
+        </form>
+      </div>
+    </div>
   </div>
-</div></section>
+</section>
 
 
 <section class="pad-sm"><div class="wrap"><div class="nextnav"><a class="nextcard" href="products/index.html">
