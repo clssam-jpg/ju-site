@@ -113,5 +113,5 @@ The contact form (and, in v2, the Partner With Us form) post to Formspree when a
    `FORMSPREE` object near the top of the forms section:
    - `contact.default` is used for every topic unless a topic has its own URL.
    - `contact['Career opportunities']` etc. override per topic (route to different inboxes).
-   - `partner` is the Partner With Us form (v2).
+   - `partner` is the Partner With Us form (v2). In Formspree, set its notification recipients to davidlee@uniang.com and paulang@uniang.com.
 3. While a URL is empty the form falls back to opening the visitor's email app.
