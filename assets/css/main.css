@@ -812,3 +812,6 @@ a[href^="mailto:"]:not(.btn)::before{content:"";flex:0 0 1.05em;width:1.05em;hei
 .p-sent.show{display:block}
 @media(max-width:1000px){.pcard{grid-template-columns:1fr}.regions{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.pcard-side,.pcard-form{padding:30px 24px}}
+
+/* Top-menu "Partner with us" button: always white text (the generic nav link colour/hover must not turn it red-on-red) */
+.nav>a.btn,.nav>a.btn:hover,.nav>a.btn:focus,.nav>a.btn.on{color:#fff}
