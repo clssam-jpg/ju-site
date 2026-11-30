@@ -907,3 +907,30 @@ body:has(.hub-sec) footer{margin-top:0}
 @media(max-width:960px){.story-grid{grid-template-columns:1fr;gap:40px}.story-sec{padding:64px 0 72px}}
 @media(max-width:560px){.story-mini{grid-template-columns:1fr}.story-step{padding:20px}}
 body:has(.story-sec) footer{margin-top:0}
+
+/* ===== Careers page (v2) ===== */
+.car-sec{padding:84px 0 96px;background:linear-gradient(180deg,var(--paper) 0%,var(--wash) 100%)}
+.car-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:60px;align-items:start}
+.car-lead{font-size:21px;line-height:1.55;font-weight:600;color:var(--ink);letter-spacing:-.01em;margin:0 0 20px}
+.car-p{font-size:17px;line-height:1.78;color:var(--ink-2);margin:0 0 20px}
+.car-main h2,.car-side h2{font-size:clamp(24px,2.8vw,32px);letter-spacing:-.02em;margin:34px 0 18px}
+.car-side h2{margin-top:0;margin-bottom:6px}
+.car-steps{list-style:none;counter-reset:step;margin:0 0 26px;padding:0;display:grid;gap:12px}
+.car-steps li{counter-increment:step;display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:16px;font-weight:500;color:var(--ink);transition:border-color .2s,transform .2s}
+.car-steps li:hover{border-color:var(--red);transform:translateX(3px)}
+.car-steps li::before{content:counter(step);flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--red-deep),var(--red));color:#fff;display:grid;place-content:center;font-size:15px;font-weight:700}
+.car-side{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:var(--shadow-md);position:sticky;top:96px}
+.car-sub{color:var(--ink-3);font-size:15px;margin:0 0 22px}
+.car-jobs{display:grid;gap:14px}
+.car-job{display:flex;align-items:center;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .2s,transform .2s}
+.car-job:hover{border-color:var(--red);transform:translateY(-2px)}
+.car-job .jic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:var(--tint);color:var(--red);display:grid;place-content:center}
+.car-job .jic svg{width:23px;height:23px}
+.car-job-body h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+.car-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.car-tags i{font-style:normal;font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px;background:var(--wash);color:var(--ink-2);border:1px solid var(--line)}
+.car-cta{margin-top:56px;text-align:center;border-radius:22px;padding:44px 28px;background:linear-gradient(135deg,var(--red-deep),var(--red));box-shadow:0 26px 44px -28px rgba(224,43,29,.7)}
+.car-cta h2{margin:0;color:#fff;font-size:clamp(24px,3.2vw,36px);letter-spacing:-.02em}
+body:has(.car-sec) footer{margin-top:0}
+@media(max-width:960px){.car-grid{grid-template-columns:1fr;gap:40px}.car-side{position:static}.car-sec{padding:60px 0 70px}}
+@media(max-width:560px){.car-side{padding:24px 20px}.car-cta{padding:34px 20px}}
