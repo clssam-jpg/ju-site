@@ -12,7 +12,7 @@ static site; the two forms are handled by **Contact Form 7** and email is sent t
    if you built it with the helper command below.
 2. WordPress admin -> **Appearance -> Themes -> Add New -> Upload Theme**, upload the zip, **Activate**.
 3. On activation the theme automatically:
-   - creates all 33 pages, filled with block content, with the right slugs and parent pages (`/about/heritage/`, `/products/fn/`, ...)
+   - creates all 32 pages, filled with block content, with the right slugs and parent pages (`/about/heritage/`, `/products/fn/`, ...)
    - sets **Home** as the static front page
    - switches permalinks to `/%postname%/` if they were still "Plain"
 

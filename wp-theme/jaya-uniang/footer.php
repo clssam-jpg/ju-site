@@ -14,7 +14,6 @@
         <a href="<?php echo esc_url(home_url('/distribution/')); ?>">Network</a>
         <a href="<?php echo esc_url(home_url('/customers/')); ?>">Customers</a>
         <a href="<?php echo esc_url(home_url('/services/')); ?>">Services</a>
-        <a href="<?php echo esc_url(home_url('/sustainability/')); ?>">Sustainability</a>
       </div>
       <div>
         <h4>Company</h4>
