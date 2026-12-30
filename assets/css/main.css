@@ -1180,3 +1180,5 @@ body{font-size:16px}
 .s2 .bg{background:var(--ink)}
 .s3 .bg{background:var(--red-deep)}
 .slide .bg::after,.slide .orb,.slide .scrim{display:none}
+.band{background:var(--red-dark)}
+.band::before,.band::after{display:none}
