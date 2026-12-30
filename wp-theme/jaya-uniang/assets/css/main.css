@@ -836,11 +836,11 @@ a[href^="mailto:"]:not(.btn)::before{content:"";flex:0 0 1.05em;width:1.05em;hei
 
 /* ===== Network page: interactive regional distribution network (v2) ===== */
 .hub-sec{padding:84px 0 96px;background:linear-gradient(180deg,var(--paper) 0%,var(--wash) 100%)}
-.hub-intro{text-align:center;max-width:860px;margin:0 auto 52px}
+.hub-intro{text-align:left;max-width:760px;margin:0 0 40px}
 .hub-eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
-.hub-eyebrow::before,.hub-eyebrow::after{content:"";width:34px;height:2px;background:var(--red);opacity:.55}
+.hub-eyebrow::before{content:"";width:34px;height:2px;background:var(--red);opacity:.6}
 .hub-intro h2{font-size:clamp(26px,3.6vw,40px);line-height:1.12;letter-spacing:-.025em;margin:0 0 16px}
-.hub-sub{color:var(--ink-2);font-size:17.5px;line-height:1.7;margin:0 auto;max-width:640px}
+.hub-sub{color:var(--ink-2);font-size:17.5px;line-height:1.7;margin:0;max-width:640px}
 .hubnet{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:32px;align-items:start}
 .hub-list{display:grid;gap:14px}
 .hub-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);
@@ -1031,8 +1031,8 @@ body:has(.her-sec) footer{margin-top:0}
 .vm-list li{position:relative;padding-left:28px;font-size:15.5px;line-height:1.65;color:rgba(255,255,255,.88)}
 .vm-list li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/10px no-repeat}
 .vm-list strong{color:#fff}
-.vm-head{text-align:center;max-width:720px;margin:0 auto 32px}
-.vm-head .story-eyebrow{justify-content:center}
+.vm-head{text-align:left;max-width:760px;margin:0 0 28px}
+.vm-head .story-eyebrow{justify-content:flex-start}
 .vm-head h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;margin:0}
 .vm-prac{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .vm-step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 24px;box-shadow:var(--shadow-sm);transition:border-color .2s,transform .2s}
@@ -1040,9 +1040,9 @@ body:has(.her-sec) footer{margin-top:0}
 .vm-step .n{display:grid;place-content:center;width:40px;height:40px;margin:0 0 14px;border-radius:12px;background:linear-gradient(135deg,var(--red-deep),var(--red));color:#fff;font-size:15px;font-weight:700}
 .vm-step h4{margin:0 0 8px;font-size:17px}
 .vm-step p:last-child{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
-.vm-note{margin:40px auto 0;max-width:760px;text-align:center}
-.vm-note p{margin:0;padding:0 8px;font-size:clamp(17px,1.9vw,21px);line-height:1.6;font-weight:600;color:var(--ink);letter-spacing:-.01em}
-.vm-note p::before{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--red);margin:0 auto 18px}
+.vm-note{margin:40px 0 0;max-width:760px;text-align:left}
+.vm-note p{margin:0;padding:0;font-size:clamp(17px,1.9vw,21px);line-height:1.6;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.vm-note p::before{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--red);margin:0 0 18px}
 body:has(.vm-sec) footer{margin-top:0}
 @media(max-width:1060px){.vm-prac{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.vm-grid{grid-template-columns:1fr;margin-bottom:56px}.vm-sec{padding:52px 0 64px}.vm-card{padding:34px 28px}}
@@ -1162,6 +1162,9 @@ footer .fline{margin:0;padding:5px 0;font-size:14.5px;color:rgba(255,255,255,.72
 .regions label.rich small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--ink-2);line-height:1.4}
 .regions label:has(input:checked){border-color:var(--red);background:var(--tint)}
 body:has(#customer-inquiry) footer{margin-top:0}
-.as-sec .shead p{margin-left:auto;margin-right:auto}
 @media(max-width:1000px){.as-tracks,.as-steps{grid-template-columns:1fr}.as-grid{grid-template-columns:1fr 1fr}.regions.three{grid-template-columns:1fr}}
 @media(max-width:620px){.as-grid,.regions.two{grid-template-columns:1fr}.as-check{padding:24px 20px}.as-track{padding:24px 20px}.as-sec{padding:52px 0 20px}}
+
+/* ===== Section headings: one left-aligned style across pages (v2) ===== */
+.shead .eyebrow{display:flex;align-items:center;gap:14px;letter-spacing:.18em}
+.shead .eyebrow::before{content:"";flex:0 0 34px;height:2px;background:currentColor;opacity:.6}
