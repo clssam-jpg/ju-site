@@ -186,3 +186,34 @@
     [].forEach.call(document.querySelectorAll('.ph-art,.hero-art'), function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
   }
 })();
+
+/* ---- Account setup: copy a checklist to the clipboard ---- */
+(function () {
+  var btns = document.querySelectorAll('[data-copy]');
+  if (!btns.length) return;
+  [].forEach.call(btns, function (btn) {
+    btn.addEventListener('click', function () {
+      var box = document.querySelector(btn.getAttribute('data-copy'));
+      if (!box) return;
+      var rows = [].map.call(box.children, function (el, i) {
+        var b = el.querySelector('b'), s = el.querySelector('small');
+        var t = (b ? b.textContent : el.textContent).trim();
+        if (!/^\d+\./.test(t)) t = (i + 1) + '. ' + t;
+        var rest = s ? ' - ' + s.textContent.trim() : (b && b.nextSibling ? b.nextSibling.textContent : '');
+        return t + rest;
+      });
+      var text = btn.getAttribute('data-title') + '\n' + rows.join('\n');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = old; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done();
+      }
+    });
+  });
+})();

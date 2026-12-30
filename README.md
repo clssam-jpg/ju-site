@@ -21,6 +21,7 @@ products/
   jombbq / jomfresh / zompac .html   Brand pages (last three include photo galleries)
 distribution.html               Network — Sabah map, 4 branch cards, warehouse histories
 customers.html                  8 trade channels + why customers stay
+account-setup.html       [NEW]  Track A/B account setup, 9-item credit checklist, customer inquiry form
 services.html            [NEW]  6 services with commitments band
 partner-with-us.html     [NEW]  Brand-owner page — 4-step onboarding, why principals choose us
 careers.html                    Hiring areas, what it's like, what we look for
@@ -113,4 +114,5 @@ The contact form (and, in v2, the Partner With Us form) post to Formspree when a
    - `contact.default` is used for every topic unless a topic has its own URL.
    - `contact['Career opportunities']` etc. override per topic (route to different inboxes).
    - `partner` is the Partner With Us form (v2). In Formspree, set its notification recipients to davidlee@uniang.com and paulang@uniang.com.
+   - `customer` is the Account Setup / customer inquiry form (v2). Set its notification recipients to davidlee@uniang.com and paulang@uniang.com.
 3. While a URL is empty the form falls back to opening the visitor's email app.

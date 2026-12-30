@@ -1103,3 +1103,65 @@ footer .fline{margin:0;padding:5px 0;font-size:14.5px;color:rgba(255,255,255,.72
 
 /* ===== Heading no-split (v2) ===== */
 .nw{white-space:nowrap}
+/* ===== Account setup & customer inquiry (v2) ===== */
+.as-sec{padding:72px 0 28px}
+.as-tracks{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.as-track{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:var(--shadow-sm)}
+.as-track.b{background:#FFF8F6;border-color:rgba(224,43,29,.35)}
+.as-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.as-tag{background:var(--ink);color:#fff;border-radius:7px;padding:6px 11px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.as-track.b .as-tag{background:var(--red)}
+.as-badge{border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;color:#1B7A43;background:#EAF7EF;border:1px solid #CBE9D6}
+.as-track.b .as-badge{color:var(--red);background:#fff;border-color:rgba(224,43,29,.3)}
+.as-track h3{font-size:22px;letter-spacing:-.02em;margin:0 0 8px}
+.as-track>p{margin:0 0 16px;font-size:15px;line-height:1.65;color:var(--ink-2)}
+.as-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 20px;font-size:14.5px;color:var(--ink-2)}
+.as-box b{color:var(--ink)}
+.as-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.as-list li{display:flex;gap:12px;align-items:center;font-size:15px;color:var(--ink-2)}
+.as-list b{color:var(--ink)}
+.as-list .n{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--tint);color:var(--red);display:grid;place-content:center;font-size:12px;font-weight:700}
+.as-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+.as-link{color:var(--red);font-weight:700;font-size:13.5px;text-decoration:underline;background:none;border:0;cursor:pointer;font-family:inherit;padding:0}
+.as-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.as-step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;box-shadow:var(--shadow-sm);transition:border-color .2s,transform .2s}
+.as-step:hover{border-color:var(--red);transform:translateY(-3px)}
+.as-step .no{display:grid;place-content:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--red-deep),var(--red));color:#fff;font-size:15px;font-weight:700;margin-bottom:16px}
+.as-step h3{font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+.as-step p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.as-step strong{color:var(--ink)}
+.as-check{background:var(--wash);border:1px solid var(--line);border-radius:24px;padding:34px}
+.as-chead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.as-tagl{display:inline-block;background:var(--tint);color:var(--red);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px}
+.as-chead h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.02em;margin:0 0 6px}
+.as-chead p{margin:0;font-size:15px;color:var(--ink-2)}
+.as-copy{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:background .2s}
+.as-copy:hover{background:var(--red)}
+.as-copy svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.as-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.as-item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.as-item .ck{flex:0 0 22px;width:22px;height:22px;border-radius:6px;background:var(--red);display:grid;place-content:center;margin-top:1px}
+.as-item .ck svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.as-item b{display:block;font-size:14.5px;line-height:1.35}
+.as-item small{display:block;margin-top:3px;font-size:12.8px;line-height:1.5;color:var(--ink-2)}
+.as-note{margin:18px 0 0;background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--ink-2)}
+.as-note b{color:var(--ink)}
+.as-desk{display:grid;gap:8px;margin:0 0 26px;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:14px}
+.as-desk>b{color:#fff;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+.as-desk .p-line{color:#fff}
+.as-desk .p-line svg{margin-top:2px}
+.as-whh{color:#fff;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px}
+.as-wh{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.as-wh li{padding:11px 14px;border-radius:12px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.14)}
+.as-wh b{display:block;color:#fff;font-size:14.5px}
+.as-wh small{display:block;margin-top:2px;font-size:12.8px;color:rgba(255,255,255,.8)}
+.regions.two{grid-template-columns:1fr 1fr}
+.regions.three{grid-template-columns:repeat(3,1fr)}
+.regions label.rich{white-space:normal;align-items:flex-start}
+.regions label.rich b{display:block;font-size:13.5px}
+.regions label.rich small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--ink-2);line-height:1.4}
+.regions label:has(input:checked){border-color:var(--red);background:var(--tint)}
+body:has(#customer-inquiry) footer{margin-top:0}
+.as-sec .shead p{margin-left:auto;margin-right:auto}
+@media(max-width:1000px){.as-tracks,.as-steps{grid-template-columns:1fr}.as-grid{grid-template-columns:1fr 1fr}.regions.three{grid-template-columns:1fr}}
+@media(max-width:620px){.as-grid,.regions.two{grid-template-columns:1fr}.as-check{padding:24px 20px}.as-track{padding:24px 20px}.as-sec{padding:52px 0 20px}}

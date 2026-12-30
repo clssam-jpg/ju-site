@@ -1,0 +1,22 @@
+<div class="frow">
+  <div class="field"><label for="cb">Business / outlet name *</label>[text* business id:cb placeholder "e.g. Kinabalu Bay Hotel / Kedai Runcit Maju"]</div>
+  <div class="field"><label for="cp">Customer profile *</label>[select* profile id:cp first_as_label "Select customer type..." "Provision store / supermarket" "Hotel / resort" "Restaurant / cafe / caterer" "Petrol station" "Bakery" "Hardware store" "Wholesaler" "Other"]</div>
+</div>
+<div class="frow">
+  <div class="field"><label for="cn">Contact person & role *</label>[text* contact-person id:cn placeholder "e.g. Ahmad (Purchasing / Owner)"]</div>
+  <div class="field"><label for="cph">Phone / WhatsApp number *</label>[tel* phone id:cph placeholder "e.g. 012-888 8888"]</div>
+</div>
+<div class="frow">
+  <div class="field"><label for="ce">Email address *</label>[email* your-email id:ce placeholder "purchasing@company.com"]</div>
+  <div class="field"><label for="ca">Sabah area / nearest hub *</label>[select* area id:ca first_as_label "Select Sabah area..." "Kota Kinabalu & West Coast" "Sandakan & East Coast" "Tawau & Southern East Coast" "Lahad Datu & Plantation Belt"]</div>
+</div>
+<fieldset class="regions two">
+  <legend>Preferred account track *</legend>
+  [radio track use_label_element default:1 "Track A: Cash / COD / Instant Transfer" "Track B: B2B Credit Facility Account"]
+</fieldset>
+<fieldset class="regions three">
+  <legend>Product lines needed (select all that apply)</legend>
+  [checkbox lines use_label_element "FMCG Distribution" "Food Service" "Plastic Packaging"]
+</fieldset>
+<div class="field"><label for="ck">Key items or inquiry details</label>[textarea details id:ck placeholder "Tell us what products you need (e.g. cooking oil, canned goods, takeaway boxes, HDPE bags, beverages) or request a product price list..."]</div>
+<button class="p-submit" type="submit">Send inquiry to Jaya Uni'ang commercial team <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7Z"/></svg></button>

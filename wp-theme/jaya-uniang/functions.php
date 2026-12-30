@@ -6,14 +6,14 @@
  * - sets the per-page <title> and meta description from each template
  * - on activation: creates every page with its block content (see content/*.html), slug, parent and
  *   SEO meta, sets the static front page and pretty permalinks
- * - creates the two Contact Form 7 forms ("JU Contact", "JU Partner") once the plugin is active
+ * - creates the three Contact Form 7 forms ("JU Contact", "JU Partner", "JU Customer") once the plugin is active
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
-define('JU_VERSION', '2.0.0');
+define('JU_VERSION', '2.1.0');
 
 /* ------------------------------------------------------------------ setup */
 function ju_setup() {
@@ -105,7 +105,7 @@ add_action('admin_notices', function () {
 });
 
 /**
- * Creates the two Contact Form 7 forms the first time the plugin is active.
+ * Creates the three Contact Form 7 forms the first time the plugin is active.
  * The form text lives in forms/*.txt so it can also be pasted in by hand.
  */
 function ju_find_cf7($title) {
@@ -166,6 +166,13 @@ function ju_install_forms() {
         'Partnership inquiry - [company-brand]',
         "Company / Brand: [company-brand]\nContact person & title: [contact-person]\nBusiness email / phone: [reach]\nProduct category: [category]\nTarget regions: [regions]\n\nPortfolio overview & distribution objectives:\n[portfolio]\n\n-- \nSent from the Partner With Us form on [_site_url]",
         ''
+    );
+    ju_create_cf7(
+        'JU Customer', 'customer.txt',
+        'davidlee@uniang.com, paulang@uniang.com',
+        'Customer inquiry - [business]',
+        "Business / outlet: [business]\nCustomer profile: [profile]\nContact person & role: [contact-person]\nPhone / WhatsApp: [phone]\nEmail: [your-email]\nSabah area: [area]\nPreferred account track: [track]\nProduct lines: [lines]\n\nInquiry details:\n[details]\n\n-- \nSent from the customer inquiry form on [_site_url]",
+        'Reply-To: [your-email]'
     );
     update_option('ju_forms_installed', JU_VERSION);
 }
