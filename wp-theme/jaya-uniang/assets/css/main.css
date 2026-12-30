@@ -1187,3 +1187,7 @@ body{font-size:16px}
 .pagehero .bg{background:var(--red-dark)}
 .pagehero.dark .bg{background:var(--ink)}
 .pagehero .bg::after,.pagehero .scrim{display:none}
+.s1 .bg{background:var(--red-dark)}
+.s2 .bg{background:var(--ink)}
+.s3 .bg{background:var(--red-deep)}
+.slide .bg::after,.slide .orb,.slide .scrim{display:none}
