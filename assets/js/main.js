@@ -84,7 +84,8 @@
       'Career opportunities': '',
       'Other': ''
     },
-    partner: ''
+    partner: '',
+    customer: ''
   };
 
   function flag(el, bad) { el.style.borderColor = bad ? '#E02B1D' : ''; }
@@ -196,6 +197,43 @@
         okText: 'Thank you. Your proposal has been sent to our partnership team and we will be in touch shortly.',
         failText: 'Sorry, we couldn’t send your proposal. Please try again, or email davidlee@uniang.com or paulang@uniang.com.',
         fallbackText: 'Thank you. Your email app should have opened with your proposal ready to send to our partnership team. If it didn’t, email us at davidlee@uniang.com or paulang@uniang.com.'
+      });
+    });
+  }
+
+  /* ------------------------------------------- customer account & product inquiry form */
+  var cf = document.getElementById('customerForm');
+  if (cf) {
+    var cuHoney = addHoneypot(cf);
+    cf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (cuHoney.value) return;
+      var ok = true;
+      [].forEach.call(cf.querySelectorAll('[required]'), function (f) {
+        if (!f.value.trim()) { ok = false; flag(f, true); } else { flag(f, false); }
+      });
+      var ce = document.getElementById('ce');
+      if (ce && ce.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ce.value.trim())) { ok = false; flag(ce, true); }
+      if (!ok) return;
+      var v = function (id) { return document.getElementById(id).value.trim(); };
+      var trk = cf.querySelector('input[name="track"]:checked');
+      trk = trk ? trk.value : '';
+      var lines = [].map.call(cf.querySelectorAll('input[name="line"]:checked'), function (c) { return c.value; });
+      var subject = 'Customer inquiry - ' + v('cb');
+      var body = 'Business / outlet: ' + v('cb') + '\nCustomer profile: ' + v('cp') + '\nContact person & role: ' + v('cn') +
+        '\nPhone / WhatsApp: ' + v('cph') + '\nEmail: ' + v('ce') + '\nSabah area: ' + v('ca') +
+        '\nPreferred account track: ' + trk + '\nProduct lines: ' + lines.join(', ') + '\n\nInquiry details:\n' + v('ck');
+      deliver({
+        form: cf,
+        msg: document.getElementById('customerSent'),
+        endpoint: FORMSPREE.customer,
+        fields: { _subject: subject, business: v('cb'), customer_profile: v('cp'), contact_person: v('cn'),
+                  phone: v('cph'), email: v('ce'), sabah_area: v('ca'), account_track: trk,
+                  product_lines: lines.join(', '), details: v('ck') },
+        mailto: 'mailto:davidlee@uniang.com,paulang@uniang.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body),
+        okText: 'Thank you. Your inquiry has been sent to our commercial team and we will be in touch shortly.',
+        failText: 'Sorry, we couldn\u2019t send your inquiry. Please try again, or email davidlee@uniang.com or paulang@uniang.com.',
+        fallbackText: 'Thank you. Your email app should have opened with your inquiry ready to send to our commercial team. If it didn\u2019t, email us at davidlee@uniang.com or paulang@uniang.com.'
       });
     });
   }
@@ -314,4 +352,35 @@
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     [].forEach.call(document.querySelectorAll('.ph-art,.hero-art'), function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
   }
+})();
+
+/* ---- Account setup: copy a checklist to the clipboard ---- */
+(function () {
+  var btns = document.querySelectorAll('[data-copy]');
+  if (!btns.length) return;
+  [].forEach.call(btns, function (btn) {
+    btn.addEventListener('click', function () {
+      var box = document.querySelector(btn.getAttribute('data-copy'));
+      if (!box) return;
+      var rows = [].map.call(box.children, function (el, i) {
+        var b = el.querySelector('b'), s = el.querySelector('small');
+        var t = (b ? b.textContent : el.textContent).trim();
+        if (!/^\d+\./.test(t)) t = (i + 1) + '. ' + t;
+        var rest = s ? ' - ' + s.textContent.trim() : (b && b.nextSibling ? b.nextSibling.textContent : '');
+        return t + rest;
+      });
+      var text = btn.getAttribute('data-title') + '\n' + rows.join('\n');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = old; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done();
+      }
+    });
+  });
 })();
