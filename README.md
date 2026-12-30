@@ -20,14 +20,12 @@ products/
   fn / 888 / alif-oil / djack / epaljac / cleanmom / premier / diapex /
   jombbq / jomfresh / zompac .html   Brand pages (last three include photo galleries)
 distribution.html               Network — Sabah map, 4 branch cards, warehouse histories
-customers.html                  8 trade channels + why customers stay
 services.html            [NEW]  6 services with commitments band
 partner-with-us.html     [NEW]  Brand-owner page — 4-step onboarding, why principals choose us
 careers.html                    Hiring areas, what it's like, what we look for
 news.html                       News & Events — event cards + company news list
 events/
   sie-2026.html / sports-day-2026.html / donate-blood-for-life-2026.html   Event pages with photo galleries
-faq.html                 [NEW]  10-question accordion
 contact.html                    Form + head office, parent, sister company, 4 branches
 assets/css/main.css             Single shared stylesheet
 assets/js/main.js               Carousel, mobile nav, accordion, reveal, form
