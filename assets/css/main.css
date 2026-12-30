@@ -1171,3 +1171,8 @@ body{font-size:16px}
 .lede{font-size:18px}
 .prose p{font-size:16.5px}
 .vm-note p{font-size:clamp(16px,1.6vw,19px);font-weight:500}
+
+/* ===== Flat page banners (v2): solid colour, no gradients ===== */
+.pagehero .bg{background:var(--red-dark)}
+.pagehero.dark .bg{background:var(--ink)}
+.pagehero .bg::after,.pagehero .scrim{display:none}
