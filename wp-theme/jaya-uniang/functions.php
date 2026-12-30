@@ -27,7 +27,7 @@ add_action('after_setup_theme', 'ju_setup');
 
 function ju_assets() {
     wp_enqueue_style('ju-fonts',
-        'https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap',
+        'https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@600;700&display=swap',
         array(), null);
     wp_enqueue_style('ju-main', get_theme_file_uri('assets/css/main.css'), array(), JU_VERSION);
     wp_enqueue_style('ju-inline', get_theme_file_uri('assets/css/inline-styles.css'), array('ju-main'), JU_VERSION);

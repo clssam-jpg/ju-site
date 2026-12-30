@@ -1170,12 +1170,12 @@ body:has(#customer-inquiry) footer{margin-top:0}
 .shead .eyebrow::before{content:"";flex:0 0 34px;height:2px;background:currentColor;opacity:.6}
 
 /* ===== Typography scale (v2): calmer content headings, same Instrument Sans family ===== */
-h2,h3,h4{font-weight:600;letter-spacing:-.01em}
+h2,h3,h4{font-family:"Inter","Instrument Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
 .shead h2,.hub-intro h2,.story-main h2,.home-intro h2,.her-main h2,.vm-head h2,.as-chead h2,.prose h2,.car-main h2,.car-side h2,.pcard-form h2,.pcard-side h2{
-  font-size:clamp(23px,2.3vw,29px);line-height:1.22;letter-spacing:-.012em;font-weight:600}
+  font-size:clamp(23px,2.3vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:700}
 .shead h2,.hub-intro h2,.story-main h2,.her-main h2,.vm-head h2{margin-bottom:12px}
-.band h2,.ctaw h2{font-size:clamp(23px,2.6vw,32px);font-weight:600;letter-spacing:-.012em}
-.tile h3,.pcard h3,.as-track h3,.as-step h3,.val-card h3{font-weight:600}
+.band h2,.ctaw h2{font-size:clamp(23px,2.6vw,32px);font-weight:700;letter-spacing:-.015em}
+.tile h3,.pcard h3,.as-track h3,.as-step h3,.val-card h3{font-weight:700}
 body{font-size:16px}
 .story-p,.her-p{font-size:16px;line-height:1.75}
 .hub-sub,.shead p{font-size:16.5px;line-height:1.65}
